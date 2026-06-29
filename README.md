@@ -1,20 +1,18 @@
 # CacheTraj
 
-This repository contains an anonymized research implementation of **CacheTraj**, a cache-time trajectory framework for robust website fingerprinting under browser-cache effects.
+This repository contains the research implementation of **CacheTraj**, a cache-time trajectory framework for robust website fingerprinting under browser-cache effects.
 
-The code is organized around the main components described in the paper:
+The code is organized around four components:
 
 - **CTSC validation**: compare real waiting revisits with Cache-Time Snapshot Cloning (CTSC) revisits.
 - **Feature preparation**: convert packet captures and browser cache logs into portable derived features.
 - **Trajectory modeling**: train a DF-style traffic encoder and classify held-out cache intervals by nearest cache-time trajectory.
 - **Semantic gallery fusion**: serialize anonymized cache logs into cache-behavior summaries and rerank trajectory candidates using an offline semantic gallery.
 
-This release intentionally does **not** include raw packet captures, browser profiles, cloud/VPS scripts, API keys, model checkpoints, or any identifying collection metadata.
-
 ## Repository Layout
 
 ```text
-cachetraj_release/
+CacheTraj_WF/
   collection/
     collect_cache_traces.py
     example_sites/sites_small.csv
@@ -33,6 +31,14 @@ cachetraj_release/
     ctsc_validation.py
   requirements.txt
 ```
+
+## Data Availability
+
+The scripts in this repository are ready to run on derived feature files. The
+complete processed feature files required to reproduce the paper results are
+being organized and will be released with a download link in this README. Until
+then, users can run the collection and feature-preparation pipeline on their own
+site lists, or use the small example site list for smoke testing.
 
 ## Expected Feature Format
 
@@ -59,7 +65,9 @@ sequences: int16 array [N, L], signed packet lengths
 sample_id: sample ids aligned with metadata.csv
 ```
 
-Domains may be anonymized before release. The semantic serialization functions in this repository remove domains and URL paths by default and retain only resource type and cache behavior.
+Domains can be anonymized before feature release. The semantic serialization
+functions remove domains and URL paths by default and retain only resource type
+and cache behavior.
 
 ## Quick Start
 
@@ -119,15 +127,20 @@ python scripts/validate_ctsc.py \
   --output ctsc_consistency_summary.csv
 ```
 
-## Notes on LLM Embeddings
+## Semantic Embeddings
 
 The paper uses an offline cache-semantic gallery. At inference time, the victim-side input remains traffic only. If using an external embedding service, provide the API key through an environment variable outside the repository. Do not commit API keys, provider logs, prompts containing domains, or raw URLs.
 
-## Anonymization Checklist
+## Usage Notes
 
-Before publishing a derived dataset or model artifact:
+- The collection script records Chrome performance logs and packet captures.
+- The feature-preparation script converts raw traces into signed packet-length
+  sequences and anonymized cache summaries.
+- The trajectory script trains the traffic encoder and writes top-k trajectory
+  candidates for semantic reranking.
+- The semantic fusion script assumes semantic compatibility scores have already
+  been computed offline.
 
-- replace domains with stable anonymous IDs if the release policy requires it;
-- remove raw URLs, query strings, cookies, IP addresses, profile paths, and cloud instance IDs;
-- keep only derived packet-length sequences and cache-behavior summaries;
-- verify with `grep`/`rg` that no local paths, usernames, credentials, or private endpoints remain.
+## Citation
+
+The citation information will be added after the paper review process.
