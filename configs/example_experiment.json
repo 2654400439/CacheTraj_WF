@@ -1,0 +1,12 @@
+{
+  "seen_interval_groups": {
+    "weak": ["5s", "10d"],
+    "mid": ["5s", "1h", "10d"],
+    "strong": ["5s", "5m", "1h", "1d", "10d"]
+  },
+  "heldout_eval_intervals": ["30s", "1m", "5m", "30m", "6h", "1d", "5d"],
+  "training_budgets": [1, 2, 3, 4],
+  "candidate_k": 10,
+  "fusion": "zscore"
+}
+
